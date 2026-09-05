@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ShindenScraper/ShindenScraper.csproj" />
+  <Project Path="ShindenScraperLib/ShindenScraperLib.csproj" />
+  <Project Path="ShindenScraperLibTests/ShindenScraperLibTests.csproj" />
+</Solution>

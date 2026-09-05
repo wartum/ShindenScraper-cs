@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ss="using:ShindenScraper"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="ShindenScraper.MainWindow"
+        Title="ShindenScraper">
+  <ScrollViewer>
+    <StackPanel Spacing="16" Margin="16">
+      <StackPanel Spacing="7">
+        <CheckBox Name="CurrentSeasonToggle"
+                  IsChecked="True"
+                  IsCheckedChanged="CurrentSeasonToggleChecked"
+                  Content="Current Season"/>
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <ComboBox Name="SeasonPicker" Grid.Row="1" Grid.Column="0" Width="120" IsEnabled="False"/>
+          <ComboBox Name="YearPicker" Grid.Row="2" Grid.Column="1" Width="80" IsEnabled="False"/>
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="7">
+        <CheckBox Name="Type_TV" Content="TV" IsCheckedChanged="TypeToggleChecked"/>
+        <CheckBox Name="Type_Movie" Content="Movie" IsCheckedChanged="TypeToggleChecked"/>
+        <CheckBox Name="Type_OVA" Content="OVA" IsCheckedChanged="TypeToggleChecked"/>
+        <CheckBox Name="Type_ONA" Content="ONA" IsCheckedChanged="TypeToggleChecked"/>
+        <CheckBox Name="Type_Special" Content="Special" IsCheckedChanged="TypeToggleChecked"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="7">
+        <CheckBox Name="Column_AnimeType" Content="Kategoria" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_Title" Content="Tytuł" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_Status" Content="Status" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_EmmisionDate" Content="Data Emisji" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_Genres" Content="Gatunek" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_TargetGroups" Content="Grupa Docelowa" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_ShindenUrl" Content="Shinden" IsCheckedChanged="ColumnToggleChecked"/>
+        <CheckBox Name="Column_OgladajAnimeUrl" Content="OgladajAnime" IsCheckedChanged="ColumnToggleChecked"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="7">
+        <Button Content="Scrape!" Click="ScrapeClicked"/>
+        <Button Name="CreateCsvButton" Content="Create CSV" Click="CreateCsvClicked" IsEnabled="False"/>
+      </StackPanel>
+      <DataGrid Name="AnimeListDataGrid"
+                x:DataType="ss:MainWindowViewModel"
+                ItemsSource="{Binding AnimeList}"
+                IsReadOnly="True"
+                CanUserReorderColumns="True"
+                CanUserResizeColumns="True"
+                CanUserSortColumns="False"
+                GridLinesVisibility="All"
+                VerticalScrollBarVisibility="Disabled"
+                BorderThickness="1"
+                BorderBrush="Gray"
+                ColumnReordered="ColumnReordered">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Kategoria" Binding="{Binding AnimeType}"/>
+          <DataGridTextColumn Header="Tytuł" Binding="{Binding Title}"/>
+          <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+          <DataGridTextColumn Header="Data Emisji" Binding="{Binding EmmisionDate}"/>
+          <DataGridTextColumn Header="Gatunek" Binding="{Binding Genres}"/>
+          <DataGridTextColumn Header="Grupa Docelowa" Binding="{Binding TargetGroups}"/>
+          <DataGridTextColumn Header="Shinden" Binding="{Binding ShindenUrl}"/>
+          <DataGridTextColumn Header="OgladajAnime" Binding="{Binding OgladajAnimeUrl}"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
