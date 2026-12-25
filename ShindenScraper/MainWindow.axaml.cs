@@ -72,8 +72,15 @@ public partial class MainWindow : Window
     private IEnumerable<string> GetAcceptedAnimeTypes()
     {
         CheckBox[] controls = [Type_TV, Type_Movie, Type_OVA, Type_ONA, Type_Special];
-        return controls.Where(c => (bool)c.IsChecked!).Select(c => c.Content!.ToString())!;
+        return controls.Where(c => (bool)c.IsChecked!).Select(c => AnimeTypeAsCorrectString(c.Content!.ToString())!);
     }
+
+    private string AnimeTypeAsCorrectString(string animeType) => animeType switch
+    {
+        "Movie" => "Film",
+        "Special" => "Odcinek Specjalny",
+        _ => animeType
+    };
 
     private IEnumerable<string> GetCsvHeaders() =>
         AnimeListDataGrid.Columns
@@ -242,7 +249,7 @@ public partial class MainWindow : Window
         {
             string? season = (bool)CurrentSeasonToggle.IsChecked! ? null : SeasonPicker.SelectedValue!.ToString();
             string? year = (bool)CurrentSeasonToggle.IsChecked! ? null : YearPicker.SelectedValue!.ToString();
-            await foreach (Anime? anime in scraper.ScrapeAll(_cancellationTokenSource!.Token, season, year))
+            await foreach (Anime? anime in scraper.ScrapeAll(season, year, _cancellationTokenSource!.Token))
             {
                 if (anime is not null)
                     _dataContext!.AnimeList.Add(anime);

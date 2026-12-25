@@ -9,7 +9,8 @@ public class ScraperTests
     {
         string url = "https://shinden.pl/series/68750-boku-no-hero-academia-final-season";
         Scraper scraper = new();
-        Anime anime = await scraper.ScrapeAnimeDetails(url);
+        CancellationTokenSource tokenSource = new();
+        Anime anime = await scraper.ScrapeAnimeDetails(url, tokenSource.Token);
         Assert.That(anime.Title, Is.EqualTo("Boku no Hero Academia: Final Season"));
         Assert.That(anime.AnimeType, Is.EqualTo("TV"));
         Assert.That(anime.Status, Is.EqualTo("Zakończone"));
